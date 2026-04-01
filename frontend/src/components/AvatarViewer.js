@@ -11,6 +11,8 @@ function AvatarViewer({ measurements, bodyShape, selectedClothing }) {
   const avatarRef = useRef(null);
 
   useEffect(() => {
+    if (!mountRef.current) return;
+
     // Initialize Three.js scene
     const width = mountRef.current.clientWidth;
     const height = mountRef.current.clientHeight;
@@ -24,7 +26,8 @@ function AvatarViewer({ measurements, bodyShape, selectedClothing }) {
     const renderer = new THREE.WebGLRenderer({ antialias: true });
     renderer.setSize(width, height);
     renderer.setPixelRatio(window.devicePixelRatio);
-    mountRef.current.appendChild(renderer.domElement);
+    const canvas = renderer.domElement;
+    mountRef.current.appendChild(canvas);
 
     sceneRef.current = scene;
     cameraRef.current = camera;
@@ -38,13 +41,16 @@ function AvatarViewer({ measurements, bodyShape, selectedClothing }) {
     directionalLight.position.set(5, 10, 7);
     scene.add(directionalLight);
 
-    // Create avatar
-    const avatarGroup = createAvatarGeometry(measurements, bodyShape);
+    // Create avatar with fallback measurements
+    const finalMeasurements = measurements || { shoulder: 38, height: 170 };
+    const finalBodyShape = bodyShape || { bodyShape: 'athletic', chest: 1, waist: 1, hips: 1, weightFactor: 1 };
+    const avatarGroup = createAvatarGeometry(finalMeasurements, finalBodyShape);
     avatarRef.current = avatarGroup;
     scene.add(avatarGroup);
 
     // Handle window resize
     const handleResize = () => {
+      if (!mountRef.current) return;
       const newWidth = mountRef.current.clientWidth;
       const newHeight = mountRef.current.clientHeight;
       camera.aspect = newWidth / newHeight;
@@ -69,12 +75,16 @@ function AvatarViewer({ measurements, bodyShape, selectedClothing }) {
 
     animate();
 
-    // Cleanup
+    // Cleanup - store references for cleanup
+    const mountElement = mountRef.current;
+
     return () => {
       window.removeEventListener('resize', handleResize);
       cancelAnimationFrame(animationFrameId);
       renderer.dispose();
-      mountRef.current?.removeChild(renderer.domElement);
+      if (mountElement && canvas.parentNode === mountElement) {
+        mountElement.removeChild(canvas);
+      }
     };
   }, [measurements, bodyShape]);
 
@@ -108,11 +118,13 @@ function AvatarViewer({ measurements, bodyShape, selectedClothing }) {
       <div ref={mountRef} className="avatar-canvas" />
       <div className="avatar-controls">
         <p>💡 Rotate to view from different angles</p>
-        <div className="measurements-display">
-          <span>Shoulder: {measurements.shoulder}cm</span>
-          <span>Height: {measurements.height}cm</span>
-          <span>Shape: {bodyShape.bodyShape}</span>
-        </div>
+        {measurements && bodyShape && (
+          <div className="measurements-display">
+            <span>Shoulder: {measurements.shoulder}cm</span>
+            <span>Height: {measurements.height}cm</span>
+            <span>Shape: {bodyShape.bodyShape}</span>
+          </div>
+        )}
       </div>
     </div>
   );

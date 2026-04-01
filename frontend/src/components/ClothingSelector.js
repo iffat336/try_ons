@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import api from '../services/api';
 import './ClothingSelector.css';
 
@@ -8,13 +8,7 @@ function ClothingSelector({ clothingType, onSelect, recommendedSize }) {
   const [selectedColor, setSelectedColor] = useState(null);
   const [loading, setLoading] = useState(false);
 
-  useEffect(() => {
-    if (clothingType) {
-      fetchClothing();
-    }
-  }, [clothingType]);
-
-  const fetchClothing = async () => {
+  const fetchClothing = useCallback(async () => {
     setLoading(true);
     try {
       const response = await api.get(`/clothing/type/${clothingType}`);
@@ -28,7 +22,13 @@ function ClothingSelector({ clothingType, onSelect, recommendedSize }) {
     } finally {
       setLoading(false);
     }
-  };
+  }, [clothingType]);
+
+  useEffect(() => {
+    if (clothingType) {
+      fetchClothing();
+    }
+  }, [clothingType, fetchClothing]);
 
   const calculateDiscount = (originalPrice, currentPrice) => {
     if (!originalPrice || !currentPrice) return 0;
