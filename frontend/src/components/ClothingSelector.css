@@ -1,0 +1,160 @@
+.clothing-selector {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.clothing-selector.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 200px;
+  color: #999;
+  font-style: italic;
+}
+
+.clothing-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1.5rem;
+}
+
+.clothing-card {
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 1rem;
+  transition: all 0.3s;
+  cursor: pointer;
+}
+
+.clothing-card:hover {
+  border-color: #667eea;
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
+  transform: translateY(-2px);
+}
+
+.clothing-image {
+  width: 100%;
+  height: 180px;
+  margin-bottom: 1rem;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #f5f5f5;
+}
+
+.placeholder-image {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #667eea20 0%, #764ba220 100%);
+  font-size: 3rem;
+  color: #667eea;
+}
+
+.item-type {
+  font-size: 1.2rem;
+  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.clothing-info h3 {
+  margin: 0 0 0.3rem 0;
+  color: #333;
+  font-size: 1.1rem;
+}
+
+.clothing-info .brand {
+  margin: 0;
+  color: #999;
+  font-size: 0.85rem;
+  margin-bottom: 0.3rem;
+}
+
+.clothing-info .price {
+  margin: 0 0 1rem 0;
+  color: #667eea;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.colors,
+.sizes {
+  margin-bottom: 1rem;
+}
+
+.colors label,
+.sizes label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: #333;
+  font-size: 0.9rem;
+}
+
+.color-options {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.color-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 3px solid #ddd;
+  cursor: pointer;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+
+.color-btn:hover {
+  transform: scale(1.1);
+  border-color: #667eea;
+}
+
+.color-btn.selected {
+  border-color: #333;
+  box-shadow: 0 0 0 2px white, 0 0 0 4px #667eea;
+}
+
+.size-options {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.size-btn {
+  padding: 0.4rem 0.8rem;
+  border: 2px solid #ddd;
+  background: white;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 0.85rem;
+  transition: all 0.2s;
+}
+
+.size-btn:hover {
+  border-color: #667eea;
+}
+
+.size-btn.selected {
+  background: #667eea;
+  color: white;
+  border-color: #667eea;
+}
+
+.no-items {
+  text-align: center;
+  color: #999;
+  padding: 2rem;
+}
+
+@media (max-width: 768px) {
+  .clothing-grid {
+    grid-template-columns: 1fr;
+  }
+}
